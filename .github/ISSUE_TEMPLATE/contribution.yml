@@ -1,0 +1,40 @@
+name: Contribution
+description: Propose a bounded change
+title: ""
+
+body:
+  - type: textarea
+    id: intent
+    attributes:
+      label: Intent
+      description: What problem should this change solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What may change, and what should remain unchanged?
+    validations:
+      required: true
+
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints
+      description: Contracts, invariants, or adopted decisions.
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: Observable conditions for completion.
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Related issues, decisions, and source files.
