@@ -19,6 +19,15 @@ of the software contained in the repository.
 - Separate change proposals from adoption authority.
 - Extract reusable patterns from actual experience.
 
+## Ecosystem Boundary
+
+bedrock manages personal computing environments and host-level setup.
+repo-base manages project-level tool declarations, operations,
+collaboration, verification, and maintenance.
+
+Generated projects must remain usable without bedrock or a specific
+agent harness.
+
 ## Component Inventory
 
 | Component | Artifact | Intent |
@@ -32,33 +41,73 @@ of the software contained in the repository.
 | Contribution protocol | CONTRIBUTING.md | Shared collaboration rules |
 | Issue Forms | .github/ISSUE_TEMPLATE/ | Bounded task definition |
 | PR template | .github/pull_request_template.md | Change submission |
-| Labeler | .github/labeler.yml | Observed change classification |
-| CI | .github/workflows/ci.yml | Common verification entry point |
+| Labeler | .github/labeler.yml, .github/workflows/labeler.yml | PR label definitions and same-repository application |
+| CI | .github/workflows/ci.yml | Toolchain and repository verification |
 | Renovate | renovate.json | Dependency maintenance |
 | ADR | docs/adr/ | Adopted decisions |
 | Changelog | CHANGELOG.md | Consumer-visible evolution |
 
 ## Development Modes
 
-Bootstrap mode permits direct maintainer changes.
+Bootstrap mode permitted direct maintainer changes during initial
+construction.
 
-Governed development introduces bounded Issues, independent
-implementation sessions, Pull Requests, verification, and approval.
+Governed development uses bounded Issues, independent branches or
+worktrees, Pull Requests, verification, and approval. It is active in
+repo-base as of 2026-12-24, approved by the maintainer in Issue #3.
 
-The maintainer explicitly determines when to activate governed
-development.
+A generated repository starts in bootstrap mode until its maintainer
+explicitly approves and records activation in this document.
+
+## Verification
+
+- `mise exec -- just doctor` checks the declared toolchain and reports
+  missing or mismatched project tools.
+- `mise exec -- just check` runs `just --fmt --check` and `actionlint`.
+- CI runs `mise install`, then `just doctor` and `just check` for pushes
+  to `main`, pull requests, and manual dispatch.
+
+Current checks do not validate Issue Forms, the PR template,
+`renovate.json`, labeler matching semantics, documentation links, or
+consumer-specific tests. Only `just setup` (`mise install`) mutates the
+development environment; `doctor` and `check` are diagnostic.
+
+## Pull Request Labeling
+
+`.github/labeler.yml` defines path-based labels; `.github/workflows/labeler.yml`
+applies them on `pull_request`. Only same-repository PRs run the workflow;
+fork PRs are skipped because their token is read-only. `pull_request_target`
+and privileged Actions event policies are not used.
+
+Permissions are `contents: read` and `pull-requests: write`. The
+canonical labels are provisioned in repo-base and must be provisioned
+by consumers: `area:docs`, `area:tooling`, `area:automation`,
+`area:governance`.
 
 ## Consumption
 
-The primary consumption mechanism is GitHub Template Repository.
+GitHub Template Repository is the primary consumption mechanism.
+Consumers own generated repositories independently; partial adoption
+through direct copying is supported when dependencies are understood.
+Automatic synchronization and template migrations are not supported.
 
-Consumers own their generated repositories independently.
+### Snapshot Provenance
 
-Partial adoption through direct file copying is supported
-when the component's dependencies are understood.
+Consumers should record the source repository and exact revision used:
 
-Automatic synchronization and template migrations are not
-currently supported.
+```text
+Source: https://github.com/njuyoung35/repo-base
+Revision: <commit SHA>
+```
+
+Later changes in repo-base are not propagated automatically.
+
+### Consumer Feedback
+
+Consumers report defects, improvements, and experience-driven proposals
+through GitHub Issues or Pull Requests in repo-base. Include the source
+repository, snapshot revision, affected component, and observed behavior.
+Feedback is a proposal; adoption remains a maintainer decision.
 
 ## Operational Boundaries
 
@@ -71,8 +120,8 @@ currently supported.
 - Agents perform bounded semantic work.
 - Maintainers determine adoption.
 
-No component is intended to replace the responsibilities of
-another component.
+No component is intended to replace the responsibilities of another
+component.
 
 ## Adoption and Side Effects
 
@@ -80,9 +129,9 @@ another component.
 |---|---|---|
 | mise | mise install | Installs declared tools |
 | just | Explicit invocation | Executes the selected recipe |
-| Issue Forms | GitHub repository | Structures new Issues |
-| CI | Push, PR, manual dispatch | Executes verification |
-| Labeler | PR event | Updates PR labels |
+| Issue Forms | GitHub repository | Structures bounded Issues |
+| CI | Push, PR, manual dispatch | Installs tools and runs doctor and check |
+| Labeler | Same-repository PR event | Updates PR labels |
 | Renovate | App installation or runner | Creates dependency proposals |
 
 ## Deferred Components
@@ -91,6 +140,7 @@ another component.
 - Contribution Point enforcement
 - Repository rulesets
 - Language-specific verification
+- Fork PR labeling without a privileged event policy
 - Release automation
 - Managed template updates
 - Autonomous agent dispatch

@@ -46,3 +46,8 @@ Defer domain-specific governance and managed template updates.
 - Template improvements are not automatically propagated.
 - Domain-specific contracts must be established by consumers.
 - Additional automation requires explicit adoption.
+
+## Amendment
+
+Governed development was activated in repo-base by explicit maintainer
+approval on 2026-12-24 (Issue #3). Bootstrap mode is complete.

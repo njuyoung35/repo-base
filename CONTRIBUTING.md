@@ -20,7 +20,12 @@ initial construction.
 
 ### Governed Development
 
-Once activated by the maintainer:
+Governed development is active in repo-base as of 2026-12-24,
+approved by the maintainer in Issue #3. Activation requires explicit
+maintainer approval recorded in docs/repository-engineering.md. A
+generated repository starts in bootstrap mode.
+
+The governed development protocol:
 
 1. Define a bounded task in a GitHub Issue.
 2. Work in an independent branch or worktree.
@@ -42,6 +47,14 @@ Record significant adopted decisions in docs/adr/.
 Exploratory discussions and ordinary implementation choices
 do not require an ADR.
 
+## Consumer Feedback
+
+Consumer projects using a repo-base snapshot may propose improvements
+through the same Issue and Pull Request protocol in repo-base. Include
+the source repository, the exact snapshot revision, the affected
+component, and the observed behavior. Feedback is a proposal, not an
+automatic synchronization request.
+
 ## Commits
 
 Use coherent commits with descriptive messages.
@@ -59,7 +72,10 @@ Conventional Commits are preferred:
 
 ## Verification
 
-Use the operations exposed by justfile.
+Use the operations exposed by justfile. `mise exec -- just doctor`
+checks the declared development toolchain; `mise exec -- just check`
+runs the current repository checks. See docs/repository-engineering.md
+for current coverage and limitations.
 
 Report failures and limitations explicitly.
 

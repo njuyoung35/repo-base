@@ -4,8 +4,10 @@
 
 - README.md — project purpose and entry point
 - CONTRIBUTING.md — contribution protocol
-- docs/repository-engineering.md — repository conventions
+- docs/repository-engineering.md — conventions, verification, and consumption
 - docs/adr/ — adopted design decisions
+- .github/ISSUE_TEMPLATE/ — bounded task definition
+- .github/pull_request_template.md — change submission
 - mise.toml — development environment
 - justfile — standard operations
 
@@ -26,7 +28,7 @@
 
 ## Verification
 
-- Run the applicable project checks.
+- Run `mise exec -- just doctor` and `mise exec -- just check`.
 - Report actual results, including skipped or failed checks.
 - Do not claim verification that was not performed.
 
@@ -39,5 +41,6 @@ Report:
 - What was verified.
 - What remains unresolved.
 
-Follow CONTRIBUTING.md for commit and PR conventions.
+Follow CONTRIBUTING.md for the governed-development protocol, commit
+and PR conventions.
 Do not push, merge, or release without authorization.

@@ -1,6 +1,5 @@
 name: Contribution
 description: Propose a bounded change
-title: ""
 
 body:
   - type: textarea
@@ -24,6 +23,12 @@ body:
     attributes:
       label: Constraints
       description: Contracts, invariants, or adopted decisions.
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Prerequisites, related issues, or coordination constraints.
 
   - type: textarea
     id: acceptance
