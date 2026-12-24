@@ -12,7 +12,7 @@ Closes #
 
 ## Verification
 
-<!-- Commands executed and actual results. -->
+<!-- Commands executed and actual results; distinguish observed results from assumptions. -->
 
 ## Limitations
 
