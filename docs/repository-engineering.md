@@ -22,11 +22,13 @@ of the software contained in the repository.
 ## Ecosystem Boundary
 
 bedrock manages personal computing environments and host-level setup.
-repo-base manages project-level tool declarations, operations,
-collaboration, verification, and maintenance.
+repo-base owns inquiry-first inception questions, reusable collaboration
+guidance, optional realization mechanisms, and project-level tool
+declarations, operations, verification, and maintenance.
 
-Generated projects must remain usable without bedrock or a specific
-agent harness.
+QuickSilver may index or relate repo-base knowledge but does not own its
+source. Each project owns its adopted decisions. Generated projects must
+remain usable without bedrock, QuickSilver, or a specific agent harness.
 
 ## Component Inventory
 
@@ -39,6 +41,7 @@ agent harness.
 | EditorConfig | .editorconfig | Basic editing consistency |
 | Agent instructions | AGENTS.md | Agent entry point |
 | Contribution protocol | CONTRIBUTING.md | Shared collaboration rules |
+| Project bootstrap skill | skills/project-bootstrap/ | Inquiry-first inception guidance and references |
 | Issue Forms | .github/ISSUE_TEMPLATE/ | Bounded task definition |
 | PR template | .github/pull_request_template.md | Change submission |
 | Labeler | .github/labeler.yml, .github/workflows/labeler.yml | PR label definitions and same-repository application |
@@ -58,6 +61,19 @@ repo-base as of 2026-12-24, approved by the maintainer in Issue #3.
 
 A generated repository starts in bootstrap mode until its maintainer
 explicitly approves and records activation in this document.
+
+## Project Inception
+
+Inception is inquiry-first and uses `skills/project-bootstrap/SKILL.md`.
+The question and reference catalogs are menus, not checklists, adopted
+policies, or a fixed sequence. The skill guides adaptive inquiry,
+explicit adoption, deferral, and transition to a first MVP without
+imposing a universal governance model.
+
+Durable outcomes stay with existing project mechanisms. Distinguish
+declarative, operational, and enforced governance, prefer existing
+GitHub primitives over duplicated state, and keep work bounded; WIP
+limits remain optional.
 
 ## Verification
 
@@ -91,6 +107,12 @@ Consumers own generated repositories independently; partial adoption
 through direct copying is supported when dependencies are understood.
 Automatic synchronization and template migrations are not supported.
 
+The project-bootstrap skill is consumed on invocation from repo-base.
+Generated repositories do not need to adopt or vendor its guidance.
+Because GitHub templates copy all files, a snapshot may include the
+skill directory as an optional reference; it may be removed. Snapshot
+provenance and independent template consumption remain unchanged.
+
 ### Snapshot Provenance
 
 Consumers should record the source repository and exact revision used:
@@ -108,6 +130,8 @@ Consumers report defects, improvements, and experience-driven proposals
 through GitHub Issues or Pull Requests in repo-base. Include the source
 repository, snapshot revision, affected component, and observed behavior.
 Feedback is a proposal; adoption remains a maintainer decision.
+Feedback on the bootstrap questions and patterns from actual use is
+especially useful.
 
 ## Operational Boundaries
 
