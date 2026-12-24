@@ -9,12 +9,20 @@ setup:
 doctor:
     git --version
     mise --version
-    just --version
-    gh --version
+    @mise ls --project --no-header
+    @if [ -n "$(mise ls --project --missing --no-header)" ]; then \
+        echo "Missing or mismatched project tools:"; \
+        mise ls --project --missing --no-header; \
+        exit 1; \
+    fi
+    mise exec -- just --version
+    mise exec -- gh --version
+    mise exec -- actionlint --version
 
 # Run repository verification.
 check:
-    @echo "No project-specific checks configured."
+    just --fmt --check
+    actionlint
 
 # Show the current repository state.
 status:
